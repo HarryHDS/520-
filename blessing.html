@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>专属祝福 · 520 情人节</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/blessing.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-title">💝 <span id="navName">亲爱的</span></div>
+      <div class="nav-links">
+        <button class="nav-link active" data-target="hero">开场</button>
+        <button class="nav-link" data-target="timeline-section">时光</button>
+        <button class="nav-link" data-target="card-game-section">配对</button>
+        <button class="nav-link" data-target="draw-guess-section">画猜</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Music Toggle -->
+  <button class="music-toggle playing" id="musicToggle" title="背景音乐">🎵</button>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <canvas id="particlesCanvas"></canvas>
+    <div class="hero-content">
+      <p class="hero-greeting">520 · 情人节快乐</p>
+      <h1 class="hero-name" id="heroName">亲爱的</h1>
+      <p class="hero-message">遇见你，是我这辈子最美的意外 ✨</p>
+      <button class="hero-scroll" id="scrollDown">
+        <span>↓</span>
+        往下看
+      </button>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="section" id="timeline-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-icon">📖</span>
+        <h2>我们的故事</h2>
+        <p>每一个重要时刻，都值得被铭记</p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+      <div class="timeline-add">
+        <button class="btn btn-outline btn-sm" id="timelineAddBtn">+ 添加回忆</button>
+      </div>
+      <div class="timeline-form" id="timelineForm">
+        <input type="date" class="input" id="tlDate" placeholder="日期">
+        <input type="text" class="input" id="tlTitle" placeholder="标题（如：第一次牵手）" maxlength="30">
+        <input type="text" class="input" id="tlDesc" placeholder="说说那天发生了什么..." maxlength="100">
+        <div class="timeline-form-row">
+          <button class="btn btn-primary btn-sm" id="timelineSave">保存</button>
+          <button class="btn btn-outline btn-sm" id="timelineCancel">取消</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hearts-divider">💕 💖 💗 💝 💖 💕</div>
+
+  <!-- Card Game Section -->
+  <section class="section" id="card-game-section">
+    <div class="card-game">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-icon">🃏</span>
+          <h2>心动配对</h2>
+          <p>翻开卡片，找到属于你们的默契</p>
+        </div>
+        <div class="game-stats">
+          <div>步数：<span id="gameMoves">0</span></div>
+          <div>配对：<span id="gamePairs">0 / 8</span></div>
+        </div>
+        <div class="game-board" id="gameBoard"></div>
+        <div class="text-center mt-3">
+          <button class="btn btn-outline btn-sm" id="gameReset">🔄 重新开始</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hearts-divider">💕 💖 💗 💝 💖 💕</div>
+
+  <!-- Draw & Guess Section -->
+  <section class="section" id="draw-guess-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-icon">🎨</span>
+        <h2>你画我猜</h2>
+        <p>画下你的心意，让 TA 猜猜看</p>
+      </div>
+      <div class="draw-area">
+        <div class="draw-canvas-wrap">
+          <canvas id="drawCanvas"></canvas>
+          <div class="draw-tools">
+            <button class="draw-tool active" data-size="4">细笔</button>
+            <button class="draw-tool" data-size="8">中笔</button>
+            <button class="draw-tool" data-size="14">粗笔</button>
+            <button class="draw-tool" id="drawClear">🗑️ 清除</button>
+          </div>
+          <div class="draw-colors">
+            <button class="draw-color active" data-color="#ec4899" style="background:#ec4899"></button>
+            <button class="draw-color" data-color="#f43f5e" style="background:#f43f5e"></button>
+            <button class="draw-color" data-color="#f472b6" style="background:#f472b6"></button>
+            <button class="draw-color" data-color="#eab308" style="background:#eab308"></button>
+            <button class="draw-color" data-color="#8b5cf6" style="background:#8b5cf6"></button>
+            <button class="draw-color" data-color="#fb923c" style="background:#fb923c"></button>
+            <button class="draw-color" data-color="#06b6d4" style="background:#06b6d4"></button>
+          </div>
+        </div>
+        <div class="guess-area">
+          <div class="guess-prompt">
+            <span class="emoji" id="guessPromptEmoji">💕</span>
+            <p class="hint" id="guessHint">???</p>
+          </div>
+          <div class="guess-input-row">
+            <input type="text" class="input" id="guessInput" placeholder="输入你的猜测..." maxlength="20">
+            <button class="btn btn-primary btn-sm" id="guessBtn">猜</button>
+          </div>
+          <div class="guess-feedback" id="guessFeedback"></div>
+          <div class="text-center mt-2">
+            <button class="btn btn-outline btn-sm" id="drawNewPrompt">🔄 换一题</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Made with <span class="hearts">💕</span> for you</p>
+      <p class="text-muted mt-1">520 情人节快乐 · 愿每一天都是情人节</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/particles.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/card-game.js"></script>
+  <script src="js/draw-guess.js"></script>
+  <script src="js/music.js"></script>
+
+  <script>
+    (function() {
+      // Load name from localStorage
+      var name = localStorage.getItem('valentine_name') || '亲爱的';
+      document.getElementById('heroName').textContent = name;
+      document.getElementById('navName').textContent = name;
+      document.title = name + ' · 520 专属祝福';
+
+      // Smooth scroll with nav
+      var scrollDown = document.getElementById('scrollDown');
+      if (scrollDown) {
+        scrollDown.addEventListener('click', function() {
+          var target = document.getElementById('timeline-section');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      // Navigation links
+      var navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          var targetId = this.dataset.target;
+          var target = document.getElementById(targetId);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+
+          navLinks.forEach(function(l) { l.classList.remove('active'); });
+          this.classList.add('active');
+        });
+      });
+
+      // Nav shadow on scroll
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+
+        // Update active nav link based on scroll position
+        var sections = ['hero', 'timeline-section', 'card-game-section', 'draw-guess-section'];
+        var currentSection = sections[0];
+
+        sections.forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top <= 120) {
+              currentSection = id;
+            }
+          }
+        });
+
+        navLinks.forEach(function(link) {
+          link.classList.remove('active');
+          if (link.dataset.target === currentSection) {
+            link.classList.add('active');
+          }
+        });
+      });
+
+      // Scroll animation for general elements
+      var animatedElements = document.querySelectorAll('.section-header, .card, .game-board');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.15 });
+
+      animatedElements.forEach(function(el) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(24px)';
+        el.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+        observer.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>

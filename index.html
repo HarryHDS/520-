@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>520 情人节 · 专属祝福</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* === Homepage Specific === */
+    .homepage {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #fdf2f8 0%, #fce7f3 30%, #fff1f2 60%, #fefce8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .homepage::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(251,207,232,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(253,224,71,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(244,114,182,0.1) 0%, transparent 60%);
+      animation: bgShift 20s ease-in-out infinite;
+    }
+
+    @keyframes bgShift {
+      0%, 100% { transform: translate(0, 0); }
+      33% { transform: translate(1%, -0.5%); }
+      66% { transform: translate(-0.5%, 1%); }
+    }
+
+    .homepage-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      animation: fadeInUp 1s ease;
+    }
+
+    .homepage-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .homepage h1 {
+      background: linear-gradient(135deg, var(--pink-500), var(--rose-500));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .homepage .subtitle {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      letter-spacing: 0.05em;
+    }
+
+    .name-form {
+      display: flex;
+      gap: 12px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .name-form .input {
+      flex: 1;
+    }
+
+    .name-form .btn {
+      white-space: nowrap;
+    }
+
+    .floating-hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: heartRise linear infinite;
+      opacity: 0.3;
+    }
+
+    @keyframes heartRise {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.4;
+      }
+      50% {
+        opacity: 0.3;
+      }
+      90% {
+        opacity: 0.1;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .name-form {
+        flex-direction: column;
+        align-items: center;
+      }
+      .name-form .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="homepage">
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="homepage-content container">
+      <div class="homepage-icon">💝</div>
+      <h1>520 情人节快乐</h1>
+      <p class="subtitle">为你的心上人，生成一份专属浪漫</p>
+      <form class="name-form" id="nameForm" autocomplete="off">
+        <input
+          type="text"
+          class="input"
+          id="nameInput"
+          placeholder="输入 TA 的名字..."
+          maxlength="20"
+          required
+        >
+        <button type="submit" class="btn btn-primary">
+          ✨ 生成祝福
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      // Create floating hearts
+      const container = document.getElementById('floatingHearts');
+      const hearts = ['💕', '💖', '💗', '💝', '🩷', '💓', '✨', '🌸'];
+
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'floating-heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+        heart.style.animationDelay = Math.random() * 10 + 's';
+        heart.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+        container.appendChild(heart);
+      }
+
+      // Form submission
+      document.getElementById('nameForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('nameInput').value.trim();
+        if (!name) return;
+
+        localStorage.setItem('valentine_name', name);
+        localStorage.setItem('valentine_created', new Date().toISOString());
+
+        // Add a quick fade transition
+        document.querySelector('.homepage-content').style.opacity = '0';
+        document.querySelector('.homepage-content').style.transform = 'scale(0.95)';
+        document.querySelector('.homepage-content').style.transition = 'all 0.4s ease';
+
+        setTimeout(function() {
+          window.location.href = 'blessing.html';
+        }, 400);
+      });
+
+      // If already visited, pre-fill name
+      var savedName = localStorage.getItem('valentine_name');
+      if (savedName) {
+        document.getElementById('nameInput').value = savedName;
+      }
+    })();
+  </script>
+</body>
+</html>
